@@ -1,0 +1,188 @@
+
+src/
+│
+├── assets/
+│   ├── images/
+│   │   ├── logo.png
+│   │   ├── hero-nursery.jpg
+│   │   ├── plants/
+│   │   ├── flowers/
+│   │   ├── garden/
+│   │   └── gallery/
+│   │
+│   └── icons/
+│
+├── components/
+│   ├── layout/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   └── MainLayout.jsx
+│   │
+│   ├── home/
+│   │   ├── HeroSection.jsx
+│   │   ├── AboutSection.jsx
+│   │   ├── ServicesSection.jsx
+│   │   ├── FeaturedPlants.jsx
+│   │   ├── WhyChooseUs.jsx
+│   │   ├── GallerySection.jsx
+│   │   ├── ContactSection.jsx
+│   │   └── CTASection.jsx
+│   │
+│   └── common/
+│       ├── SectionHeading.jsx
+│       ├── PlantCard.jsx
+│       ├── ServiceCard.jsx
+│       ├── Button.jsx
+│       └── WhatsAppButton.jsx
+│
+├── pages/
+│   ├── Home.jsx
+│   ├── About.jsx
+│   ├── Services.jsx
+│   ├── Gallery.jsx
+│   └── Contact.jsx
+│
+├── data/
+│   ├── servicesData.js
+│   └── plantsData.js
+│
+├── routes/
+│   └── AppRoutes.jsx
+│
+├── App.jsx
+├── main.jsx
+└── index.css
+
+
+
+2. Website mein kya-kya sections honge?
+
+
+1. Home / Hero Section
+- Beautiful garden background
+- KAMAL NURSERY branding
+- Heading: "Bring Nature Closer to Your Home"
+- Explore Services / Contact Us buttons
+
+
+
+
+
+
+
+
+
+
+
+
+
+2. About Us
+- About Kamal Nursery
+- Ram Nath Yadav introduction
+- Experience and business details
+
+
+
+
+
+
+
+
+
+
+
+
+
+3. Our Services
+- Garden Arrangement
+- Nursery Arrangement
+- Plant Ground
+- Plant & Flower
+- Foliage Plants
+- Lawn Grass
+- Topiary Work
+
+
+
+
+
+
+
+
+
+
+
+
+
+4. Gallery
+- Nursery photographs
+- Garden designs
+- Flower arrangements
+- Landscaping projects
+
+
+
+
+
+
+
+
+
+
+
+
+
+5. Contact Us
+- Phone numbers
+- WhatsApp enquiry
+- Google Maps location
+- Contact form
+
+
+
+3. Client details (website mein use karne ke liye)
+Field	Details
+Business	Kamal Nursery
+Owner	Ram Nath Yadav
+Phone	94644-16492
+Alternate	94786-46492
+Location	Near Paul Karyan Store, ATI Road, Ittan Wala Chowk, Ludhiana
+
+4. Design theme suggestion
+
+Deep Forest Green
+#173D2B
+
+
+Sage Green
+#E8F0DF
+
+
+Cream White
+#F7F5EB
+
+
+Natural Green
+#B7C98B
+
+
+
+5. Development ka order
+Hum ek-ek step complete karenge:
+1. Navbar + Footer
+2. Home Hero Section
+3. About Section
+4. Services Section
+5. Gallery Section
+6. Contact Section
+7. Responsive design (Mobile + Tablet)
+8. React Router integration and final testing
+
+
+
+
+
+
+
+
+
