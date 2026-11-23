@@ -7,7 +7,7 @@ const contactInfo = [
   {
     icon: MapPin,
     title: "Visit Us",
-    lines: ["ATI Road, Ludhiana", "Punjab"],
+    lines: ["Near Paul Karyan store, ATI Road, Ittan wala Chowk Ludhiana", "Punjab"],
     href: "https://maps.google.com/?q=Kamal+Nursery+ATI+Road+Ludhiana",
   },
   {
@@ -26,7 +26,7 @@ const contactInfo = [
     icon: Clock,
     title: "Open Hours",
     // TODO: replace with the nursery's real timings
-    lines: ["Mon – Sun", "8:00 AM – 7:00 PM"],
+    lines: ["Mon – Sun", "7:00 AM – 8:00 PM"],
   },
 ];
 

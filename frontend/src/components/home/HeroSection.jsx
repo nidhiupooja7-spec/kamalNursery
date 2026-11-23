@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const slides = [
   {
     image:
-      "https://assets.website-files.com/6344fcc9a0a366374eed54ad/6385efae0faaa446fee187ac_shutterstock_1187505259-min.webp",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2bNo5k9xkYkFhygpQCQ0CnyliA2AtdcFs-0Fxx1S7INhlok71FKDyabA&s=10",
     tag: "WELCOME TO KAMAL NURSERY",
     title: "Bring Nature Closer",
     highlight: "To Your Home",
@@ -16,7 +16,7 @@ const slides = [
   },
   {
     image:
-      "https://plantinthebox.com/cdn/shop/articles/AdobeStock_15384461.jpg?v=1692308306",
+      "https://png.pngtree.com/thumb_back/fh260/background/20240108/pngtree-textured-tray-of-nursery-plants-image_13814068.png",
     tag: "MAKE YOUR SPACE GREEN",
     title: "Create Your Own",
     highlight: "Green Paradise",
@@ -62,6 +62,43 @@ const HeroSection = () => {
   return (
     <section className="relative w-full h-[480px] md:h-[460px] lg:h-[500px] overflow-hidden bg-green-950">
 
+      {/* Hero animations */}
+      <style>{`
+        @keyframes heroFadeUp {
+          from { opacity: 0; transform: translateY(24px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heroFadeDown {
+          from { opacity: 0; transform: translateY(-16px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heroSlideIn {
+          from { opacity: 0; transform: translateX(-40px); }
+          to   { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes heroKenBurns {
+          from { transform: scale(1); }
+          to   { transform: scale(1.12); }
+        }
+        @keyframes heroPulse {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+          50%      { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+        }
+        .hero-fade-down { animation: heroFadeDown 0.7s ease-out both; }
+        .hero-fade-up { animation: heroFadeUp 0.8s ease-out both; }
+        .hero-slide-in { animation: heroSlideIn 0.8s ease-out both; }
+        .hero-ken-burns { animation: heroKenBurns 6s ease-out forwards; }
+        .hero-pulse { animation: heroPulse 2s ease-in-out infinite; }
+        .hero-delay-1 { animation-delay: 0.15s; }
+        .hero-delay-2 { animation-delay: 0.3s; }
+        .hero-delay-3 { animation-delay: 0.45s; }
+        .hero-delay-4 { animation-delay: 0.6s; }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-fade-down, .hero-fade-up, .hero-slide-in,
+          .hero-ken-burns, .hero-pulse { animation: none !important; }
+        }
+      `}</style>
+
       {/* Background Slider */}
       {slides.map((item, index) => (
         <div
@@ -73,7 +110,9 @@ const HeroSection = () => {
           <img
             src={item.image}
             alt="Beautiful Kamal Nursery garden"
-            className="w-full h-full object-cover object-center"
+            className={`w-full h-full object-cover object-center origin-center ${
+              current === index ? "hero-ken-burns" : ""
+            }`}
           />
         </div>
       ))}
@@ -84,11 +123,11 @@ const HeroSection = () => {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto h-full px-6 md:px-14 lg:px-20 flex items-center pt-16 md:pt-20">
 
-        <div className="max-w-2xl text-white py-6">
+        <div key={current} className="max-w-2xl text-white py-6">
 
           {/* Tag */}
-          <div className="inline-flex items-center gap-2 bg-white/15 border border-white/30 backdrop-blur-md rounded-full px-4 py-2 mb-5">
-            <span className="w-2 h-2 rounded-full bg-green-400"></span>
+          <div className="hero-fade-down inline-flex items-center gap-2 bg-white/15 border border-white/30 backdrop-blur-md rounded-full px-4 py-2 mb-5">
+            <span className="hero-pulse w-2 h-2 rounded-full bg-green-400"></span>
             <span className="text-xs tracking-[2px] font-semibold">
               {slide.tag}
             </span>
@@ -96,8 +135,7 @@ const HeroSection = () => {
 
           {/* Heading */}
           <h1
-            key={current}
-            className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-5"
+            className="hero-fade-up hero-delay-1 text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-5"
           >
             {slide.title}
             <span className="block text-[#a8d878]">
@@ -106,16 +144,16 @@ const HeroSection = () => {
           </h1>
 
           {/* Description */}
-          <p className="text-gray-200 text-sm md:text-lg leading-7 max-w-xl mb-7">
+          <p className="hero-fade-up hero-delay-2 text-gray-200 text-sm md:text-lg leading-7 max-w-xl mb-7">
             {slide.description}
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-wrap gap-4">
+          <div className="hero-fade-up hero-delay-3 flex flex-wrap gap-4">
 
             <Link
               to={slide.link}
-              className="bg-green-700 hover:bg-green-600 px-7 py-3.5 rounded-full font-semibold transition-all duration-300 flex items-center gap-3"
+              className="bg-green-700 hover:bg-green-600 hover:scale-105 px-7 py-3.5 rounded-full font-semibold transition-all duration-300 flex items-center gap-3"
             >
               {slide.button}
               <span>→</span>
@@ -123,7 +161,7 @@ const HeroSection = () => {
 
             <a
               href="tel:9464416492"
-              className="border border-white hover:bg-white hover:text-green-900 px-7 py-3.5 rounded-full font-semibold transition-all duration-300"
+              className="border border-white hover:bg-white hover:text-green-900 hover:scale-105 px-7 py-3.5 rounded-full font-semibold transition-all duration-300"
             >
               ☎ Call Now
             </a>

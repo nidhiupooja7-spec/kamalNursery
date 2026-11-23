@@ -78,7 +78,7 @@ const Footer = () => {
                   className="flex items-start gap-3 hover:text-[#a8d878] transition-colors"
                 >
                   <MapPin className="w-5 h-5 text-[#a8d878] shrink-0 mt-0.5" />
-                  ATI Road, Ludhiana, Punjab
+                 Near Paul Karyan Store ATI Road, Ittan wala chowk,Ludhiana, Punjab
                 </a>
               </li>
               <li>
@@ -96,7 +96,7 @@ const Footer = () => {
                 <span>
                   Mon – Sun
                   <br />
-                  8:00 AM – 7:00 PM
+                  7:00 AM – 8:00 PM
                 </span>
               </li>
             </ul>

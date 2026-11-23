@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Armchair, Trees, Flower2, Fence, Scissors, Shovel, ChevronDown } from "lucide-react";
 import SectionHeading from "../common/SectionHeading";
 import ServiceCard from "../common/ServiceCard";
+import Reveal from "../common/Reveal";
 
 const img = (id) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`;
@@ -54,25 +55,30 @@ const ServicesSection = () => {
   return (
     <section className="bg-white pt-10 md:pt-14 pb-10 md:pb-14 px-5 md:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        <SectionHeading
-          label="Our Services"
-          title="Everything Your Garden"
-          highlight="Needs"
-          description="From a single indoor plant to a complete garden makeover — we offer plants, supplies and expert services under one roof."
-        />
+        <Reveal>
+          <SectionHeading
+            label="Our Services"
+            title="Everything Your Garden"
+            highlight="Needs"
+            description="From a single indoor plant to a complete garden makeover — we offer plants, supplies and expert services under one roof."
+          />
+        </Reveal>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {visibleServices.map((service) => (
-            <ServiceCard key={service.title} {...service} />
+          {visibleServices.map((service, index) => (
+            // Each card reveals as it scrolls into view; within a row they stagger slightly
+            <Reveal key={service.title} from="down" delay={(index % 3) * 180}>
+              <ServiceCard {...service} />
+            </Reveal>
           ))}
         </div>
 
         {/* View More / Show Less */}
         {services.length > 3 && (
-          <div className="text-center mt-12">
+          <Reveal className="text-center mt-12">
             <button
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-3 border-2 border-[#477b3d] text-[#477b3d] hover:bg-[#477b3d] hover:text-white px-7 py-3 rounded-full font-semibold transition-all duration-300"
+              className="inline-flex items-center gap-3 border-2 border-[#477b3d] text-[#477b3d] hover:bg-[#477b3d] hover:text-white hover:scale-105 px-7 py-3 rounded-full font-semibold transition-all duration-300"
             >
               {showAll ? "Show Less" : "View More Services"}
               <ChevronDown
@@ -81,7 +87,7 @@ const ServicesSection = () => {
                 }`}
               />
             </button>
-          </div>
+          </Reveal>
         )}
       </div>
     </section>
