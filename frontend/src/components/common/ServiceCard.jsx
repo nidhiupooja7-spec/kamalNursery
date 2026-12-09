@@ -1,7 +1,27 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
-const ServiceCard = ({ icon: Icon, title, text, image, link = "/services" }) => {
+const ServiceCard = ({
+  icon: Icon,
+  title,
+  text,
+  image,
+  link = "/services",
+  actionLabel = "Learn More",
+  onAction,
+}) => {
+  const isExternal = typeof link === "string" && /^https?:\/\//.test(link);
+
+  const ActionInner = (
+    <>
+      {actionLabel}
+      <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+    </>
+  );
+
+  const actionClass =
+    "group/btn inline-flex items-center gap-2 text-[#477b3d] font-semibold text-sm hover:text-[#6b9e43] transition";
+
   return (
     <div className="group bg-white rounded-3xl overflow-hidden border border-[#e7f0df] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
       {/* Image */}
@@ -12,7 +32,10 @@ const ServiceCard = ({ icon: Icon, title, text, image, link = "/services" }) => 
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
+        <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <ArrowRight className="w-5 h-5" />
+        </div>
       </div>
 
       {/* Content */}
@@ -25,16 +48,23 @@ const ServiceCard = ({ icon: Icon, title, text, image, link = "/services" }) => 
         <h3 className="text-xl font-bold text-[#203b27] mb-2">{title}</h3>
         <p className="text-gray-500 text-sm leading-6 mb-5 flex-1">{text}</p>
 
-        <Link
-          to={link}
-          className="inline-flex items-center gap-2 text-[#477b3d] font-semibold text-sm hover:text-[#6b9e43] transition"
-        >
-          Learn More
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </Link>
+        {onAction ? (
+          <button type="button" onClick={onAction} className={actionClass}>
+            {ActionInner}
+          </button>
+        ) : isExternal ? (
+          <a href={link} target="_blank" rel="noopener noreferrer" className={actionClass}>
+            {ActionInner}
+          </a>
+        ) : (
+          <Link to={link} className={actionClass}>
+            {ActionInner}
+          </Link>
+        )}
       </div>
     </div>
   );
 };
 
 export default ServiceCard;
+
