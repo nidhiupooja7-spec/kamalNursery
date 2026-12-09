@@ -23,7 +23,7 @@ const Navbar = () => {
       <div className="hidden md:block bg-[#173D2B] text-white">
         <div className="max-w-7xl mx-auto px-6 py-2 flex justify-between text-sm">
           <p>🌿 Bring Nature Closer to Your Home</p>
-          <p>📍 Near Paul Karyan Store, ATI Road,Ittan wala Chowk, Ludhiana &nbsp; | &nbsp; ☎ 94644-16492</p>
+          <p>📍 ATI Road New janta nagar ETA Wala chowk near paul kirana store &nbsp; | &nbsp; ☎ 94644-16492</p>
         </div>
       </div>
 

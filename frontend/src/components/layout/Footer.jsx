@@ -78,7 +78,7 @@ const Footer = () => {
                   className="flex items-start gap-3 hover:text-[#a8d878] transition-colors"
                 >
                   <MapPin className="w-5 h-5 text-[#a8d878] shrink-0 mt-0.5" />
-                 Near Paul Karyan Store ATI Road, Ittan wala chowk,Ludhiana, Punjab
+                 ATI Road New janta nagar ETA Wala chowk near paul kirana store
                 </a>
               </li>
               <li>
