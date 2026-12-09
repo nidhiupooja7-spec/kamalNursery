@@ -1,12 +1,23 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
 import PageHero from "../components/common/PageHero";
 import SectionHeading from "../components/common/SectionHeading";
 import CtaBanner from "../components/common/CtaBanner";
 import Reveal from "../components/common/Reveal";
 
-const img = (id, w = 900) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+import {
+  flowerBedsImg,
+  nurseryGardenImg,
+  greenhousePlantsImg,
+  succulentsImg,
+  shadeNetNurseryImg,
+  whiteCeramicPotsImg,
+  ceramicPlantersImg,
+  decorativePlantersImg,
+  terracottaPotsImg,
+  cementPotsImg,
+  plasticPotsImg,
+} from "../assets/images/gallery";
 
 const categories = [
   "All",
@@ -17,18 +28,17 @@ const categories = [
 ];
 
 const photos = [
-  { id: "photo-1416879595882-3373a0480b5b", title: "Healthy Nursery Plants", category: "Nursery photographs" },
-  { id: "photo-1593482892290-f54927ae1bb6", title: "Nursery Plant Collection", category: "Nursery photographs" },
-  { id: "photo-1466692476868-aef1dfb1e735", title: "Seedlings Ready to Grow", category: "Nursery photographs" },
-  { id: "photo-1585320806297-9794b3e4eeae", title: "Garden Design Work", category: "Garden designs" },
-  { id: "photo-1598902108854-10e335adac99", title: "Beautiful Garden Layout", category: "Garden designs" },
-  { id: "photo-1604762524889-3e2fcc145683", title: "Green Garden Corner", category: "Garden designs" },
-  { id: "photo-1490750967868-88aa4486c946", title: "Fresh Flower Arrangement", category: "Flower arrangements" },
-  { id: "photo-1487530811176-3780de880c2d", title: "Seasonal Flowers", category: "Flower arrangements" },
-  { id: "photo-1496062031456-07b8f162a322", title: "Rose Arrangement", category: "Flower arrangements" },
-  { id: "photo-1558904541-efa843a96f01", title: "Fresh Lawn Project", category: "Landscaping projects" },
-  { id: "photo-1584479898061-15742e14f50d", title: "Landscaping Project", category: "Landscaping projects" },
-  { id: "photo-1455659817273-f96807779a8a", title: "Landscaped Green Space", category: "Landscaping projects" },
+  { id: "nursery-garden", image: nurseryGardenImg, title: "Kamal Nursery Outdoor Garden", category: "Nursery photographs" },
+  { id: "shade-net-nursery", image: shadeNetNurseryImg, title: "Shade-Net Nursery & Foliage", category: "Nursery photographs" },
+  { id: "greenhouse-plants", image: greenhousePlantsImg, title: "Greenhouse Plant Collection", category: "Nursery photographs" },
+  { id: "succulents-corner", image: succulentsImg, title: "Succulent Corner", category: "Garden designs" },
+  { id: "ceramic-planters", image: ceramicPlantersImg, title: "Ceramic & Tulsi Planters", category: "Garden designs" },
+  { id: "white-ceramic-pots", image: whiteCeramicPotsImg, title: "Designer Ceramic Pots", category: "Garden designs" },
+  { id: "flower-beds", image: flowerBedsImg, title: "Seasonal Flower Beds", category: "Flower arrangements" },
+  { id: "decorative-planters", image: decorativePlantersImg, title: "Decorative Swan & Peacock Pots", category: "Flower arrangements" },
+  { id: "terracotta-pots", image: terracottaPotsImg, title: "Terracotta Clay Pots", category: "Landscaping projects" },
+  { id: "cement-pots", image: cementPotsImg, title: "Cement & Terracotta Pots", category: "Landscaping projects" },
+  { id: "plastic-pots", image: plasticPotsImg, title: "Nursery Pots & Planters", category: "Landscaping projects" },
 ];
 
 const Gallery = () => {
@@ -78,7 +88,7 @@ const Gallery = () => {
         title="A Glimpse of Our"
         highlight="Green Work"
         description="Browse our nursery photographs, garden designs, flower arrangements and landscaping projects."
-        image="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=85"
+        image={nurseryGardenImg}
       />
 
       <section className="bg-[#f8faf5] pt-10 md:pt-14 pb-10 md:pb-14 px-5 md:px-10 lg:px-16 overflow-hidden">
@@ -119,7 +129,7 @@ const Gallery = () => {
                 }`}
               >
                 <img
-                  src={img(photo.id, i === 0 ? 1100 : 600)}
+                  src={photo.image}
                   alt={photo.title}
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -176,7 +186,7 @@ const Gallery = () => {
 
           <figure className="max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
             <img
-              src={img(filtered[openIndex].id, 1600)}
+              src={filtered[openIndex].image}
               alt={filtered[openIndex].title}
               className="w-full max-h-[80vh] object-contain rounded-2xl"
             />

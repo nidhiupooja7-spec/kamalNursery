@@ -1,7 +1,8 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { MapPin, Phone, MessageCircle, Clock, Send } from "lucide-react";
 import PageHero from "../components/common/PageHero";
 import Reveal from "../components/common/Reveal";
+import { ceramicPlantersImg } from "../assets/images/gallery";
 
 const WHATSAPP_NUMBER = "919464416492";
 
@@ -84,7 +85,7 @@ const Contact = () => {
         title="Let’s Grow Something"
         highlight="Beautiful Together"
         description="Call, WhatsApp or visit Kamal Nursery for plants, flowers, lawn grass and garden services."
-        image="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1600&q=85"
+        image={ceramicPlantersImg}
       />
 
       <section className="bg-[#f8faf5] pt-10 md:pt-14 pb-10 md:pb-14 px-5 md:px-10 lg:px-16 overflow-hidden">

@@ -4,45 +4,51 @@ import SectionHeading from "../common/SectionHeading";
 import ServiceCard from "../common/ServiceCard";
 import Reveal from "../common/Reveal";
 
-const img = (id) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`;
+import {
+  shadeNetNurseryImg,
+  nurseryGardenImg,
+  flowerBedsImg,
+  greenhousePlantsImg,
+  ceramicPlantersImg,
+  terracottaPotsImg,
+} from "../../assets/images/gallery";
 
 const services = [
   {
     icon: Armchair,
     title: "Indoor Plants",
     text: "Air-purifying and decorative plants that bring freshness to your home and office.",
-    image: img("photo-1545241047-6083a3684587"),
+    image: shadeNetNurseryImg,
   },
   {
     icon: Trees,
     title: "Outdoor Plants",
     text: "Hardy shrubs, trees and climbers suited to the local weather for your garden.",
-    image: img("photo-1598902108854-10e335adac99"),
+    image: nurseryGardenImg,
   },
   {
     icon: Flower2,
     title: "Flowering Plants",
     text: "Seasonal and evergreen flowering plants to add colour to every corner.",
-    image: img("photo-1490750967868-88aa4486c946"),
+    image: flowerBedsImg,
   },
   {
     icon: Fence,
     title: "Lawn Grass",
     text: "Fresh lawn grass supply and installation for a soft, green lawn.",
-    image: img("photo-1558904541-efa843a96f01"),
+    image: greenhousePlantsImg,
   },
   {
     icon: Scissors,
     title: "Topiary & Landscaping",
     text: "Professional garden arrangement, hedges and topiary shaping by our team.",
-    image: img("photo-1585320806297-9794b3e4eeae"),
+    image: ceramicPlantersImg,
   },
   {
     icon: Shovel,
     title: "Pots, Soil & Seeds",
     text: "Quality pots, potting mix, manure and seeds — everything your plants need.",
-    image: img("photo-1416879595882-3373a0480b5b"),
+    image: terracottaPotsImg,
   },
 ];
 

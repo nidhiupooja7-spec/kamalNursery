@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 import { Sprout, Trees, Flower2, Leaf, Phone, ArrowRight } from "lucide-react";
 import Reveal from "../common/Reveal";
+import {
+  shadeNetNurseryImg,
+  succulentsImg,
+} from "../../assets/images/gallery";
 
 const features = [
   { icon: Sprout, title: "Healthy Plants", text: "Nursery-grown & well cared" },
@@ -21,7 +25,7 @@ const AboutSection = () => {
           <Reveal from="left" className="row-span-2">
             <div className="h-full rounded-3xl overflow-hidden shadow-lg group">
               <img
-                src="https://plantinthebox.com/cdn/shop/articles/AdobeStock_15384461.jpg?v=1692308306"
+                src={shadeNetNurseryImg}
                 alt="Plants growing inside Kamal Nursery"
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -55,7 +59,7 @@ const AboutSection = () => {
           <Reveal from="left" delay={400}>
             <div className="h-full rounded-3xl overflow-hidden shadow-lg group">
               <img
-                src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=700&q=85"
+                src={succulentsImg}
                 alt="Planting fresh seedlings"
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"

@@ -2,10 +2,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import {
+  nurseryGardenImg,
+  shadeNetNurseryImg,
+  greenhousePlantsImg,
+} from "../../assets/images/gallery";
+
 const slides = [
   {
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2bNo5k9xkYkFhygpQCQ0CnyliA2AtdcFs-0Fxx1S7INhlok71FKDyabA&s=10",
+    image: nurseryGardenImg,
     tag: "WELCOME TO KAMAL NURSERY",
     title: "Bring Nature Closer",
     highlight: "To Your Home",
@@ -15,8 +20,7 @@ const slides = [
     link: "/services",
   },
   {
-    image:
-      "https://png.pngtree.com/thumb_back/fh260/background/20240108/pngtree-textured-tray-of-nursery-plants-image_13814068.png",
+    image: shadeNetNurseryImg,
     tag: "MAKE YOUR SPACE GREEN",
     title: "Create Your Own",
     highlight: "Green Paradise",
@@ -26,8 +30,7 @@ const slides = [
     link: "/services",
   },
   {
-    image:
-      "https://d19r6u3d126ojb.cloudfront.net/flower_farm_uae_368cfc669d.webp",
+    image: greenhousePlantsImg,
     tag: "BEAUTY OF NATURAL GARDENS",
     title: "Beautiful Gardens",
     highlight: "Start Right Here",

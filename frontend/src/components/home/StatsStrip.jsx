@@ -1,5 +1,6 @@
 import { Award, Sprout, Smile, Trees } from "lucide-react";
 import Reveal from "../common/Reveal";
+import { nurseryGardenImg } from "../../assets/images/gallery";
 
 // TODO: replace these with Kamal Nursery's real numbers
 const stats = [
@@ -14,8 +15,7 @@ const StatsStrip = () => {
     <section
       className="stats-strip relative overflow-hidden bg-cover bg-center md:bg-fixed"
       style={{
-        backgroundImage:
-          "url(https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=1600&q=80)",
+        backgroundImage: `url(${nurseryGardenImg})`,
       }}
     >
       <style>{`

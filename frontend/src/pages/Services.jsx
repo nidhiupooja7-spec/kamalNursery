@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import {
   Trees,
   Sprout,
@@ -21,6 +21,7 @@ import ServiceCard from "../components/common/ServiceCard";
 import Reveal from "../components/common/Reveal";
 import CtaBanner from "../components/common/CtaBanner";
 import { servicesData } from "../data/servicesData";
+import { greenhousePlantsImg } from "../assets/images/gallery";
 
 const serviceIcons = [
   Trees,
@@ -78,7 +79,7 @@ const Services = () => {
         title="Everything Your Garden"
         highlight="Needs"
         description="From garden arrangements to lawn grass and topiary work, we provide complete plant and landscaping services in Ludhiana."
-        image="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1600&q=85"
+        image={greenhousePlantsImg}
       />
 
       <section className="bg-[#f8faf5] pt-10 md:pt-14 pb-10 md:pb-14 px-5 md:px-10 lg:px-16 overflow-hidden">

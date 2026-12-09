@@ -31,7 +31,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link to="/" className="inline-block bg-white rounded-xl px-3 py-1.5 mb-3">
-              <img src="/logo.png" alt="Kamal Nursery" className="h-10 w-auto object-contain" />
+              <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Kamal Nursery" className="h-10 w-auto object-contain" />
             </Link>
             <p className="text-sm leading-6 max-w-xs">
               Healthy plants, fresh flowers, lawn grass and

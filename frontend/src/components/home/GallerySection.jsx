@@ -2,16 +2,21 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
 
-const img = (id, w = 900) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+import {
+  nurseryGardenImg,
+  succulentsImg,
+  shadeNetNurseryImg,
+  flowerBedsImg,
+  ceramicPlantersImg,
+} from "../../assets/images/gallery";
 
 // First item is shown large
 const photos = [
-  { id: "photo-1604762524889-3e2fcc145683", title: "Indoor Plant Collection" },
-  { id: "photo-1455659817273-f96807779a8a", title: "Sunflower Season" },
-  { id: "photo-1463320898484-cdee8141c787", title: "Succulent Corner" },
-  { id: "photo-1582794543139-8ac9cb0f7b11", title: "Rose Garden" },
-  { id: "photo-1463936575829-25148e1db1b8", title: "Cactus Collection" },
+  { id: "nursery-garden", image: nurseryGardenImg, title: "Outdoor Nursery & Flower Beds" },
+  { id: "succulents-corner", image: succulentsImg, title: "Succulent Collection" },
+  { id: "shade-net-nursery", image: shadeNetNurseryImg, title: "Greenhouse & Foliage Plants" },
+  { id: "flower-beds", image: flowerBedsImg, title: "Seasonal Flowering Plants" },
+  { id: "ceramic-planters", image: ceramicPlantersImg, title: "Ceramic & Decorative Pots" },
 ];
 
 const GallerySection = () => {
@@ -76,7 +81,7 @@ const GallerySection = () => {
               }`}
             >
               <img
-                src={img(photo.id, i === 0 ? 1100 : 600)}
+                src={photo.image}
                 alt={photo.title}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -124,7 +129,7 @@ const GallerySection = () => {
 
           <figure className="max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
             <img
-              src={img(photos[openIndex].id, 1600)}
+              src={photos[openIndex].image}
               alt={photos[openIndex].title}
               className="w-full max-h-[80vh] object-contain rounded-2xl"
             />

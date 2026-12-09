@@ -6,9 +6,11 @@ import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/common/ScrollToTop";
 import AppRoutes from "./routes/AppRoutes";
 
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
+
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <div className="min-h-screen">
         <ScrollToTop />
         <Navbar />

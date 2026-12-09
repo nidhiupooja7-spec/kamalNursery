@@ -1,8 +1,13 @@
-﻿import { Leaf, Target, HeartHandshake, Sprout, Flower2, Trees, Fence } from "lucide-react";
+import { Leaf, Target, HeartHandshake, Sprout, Flower2, Trees, Fence } from "lucide-react";
 import PageHero from "../components/common/PageHero";
 import SectionHeading from "../components/common/SectionHeading";
 import Reveal from "../components/common/Reveal";
 import CtaBanner from "../components/common/CtaBanner";
+import {
+  shadeNetNurseryImg,
+  nurseryGardenImg,
+  greenhousePlantsImg,
+} from "../assets/images/gallery";
 
 const values = [
   {
@@ -37,7 +42,7 @@ const About = () => {
         title="Growing Green Spaces"
         highlight="With Care"
         description="Kamal Nursery is your local destination for healthy plants, beautiful flowers and complete garden solutions in Ludhiana."
-        image="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1600&q=85"
+        image={shadeNetNurseryImg}
       />
 
       <section className="bg-[#f8faf5] pt-10 md:pt-14 pb-10 md:pb-14 px-5 md:px-10 lg:px-16 overflow-hidden">
@@ -46,7 +51,7 @@ const About = () => {
             <Reveal from="left" className="row-span-2">
               <div className="h-full rounded-3xl overflow-hidden shadow-lg group">
                 <img
-                  src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85"
+                  src={nurseryGardenImg}
                   alt="Plants at Kamal Nursery"
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
@@ -75,7 +80,7 @@ const About = () => {
             <Reveal from="left" delay={300}>
               <div className="h-full rounded-3xl overflow-hidden shadow-lg group">
                 <img
-                  src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=900&q=85"
+                  src={greenhousePlantsImg}
                   alt="Fresh plants and flowers"
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"

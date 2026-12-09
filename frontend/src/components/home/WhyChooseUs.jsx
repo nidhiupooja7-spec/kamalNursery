@@ -10,6 +10,7 @@ import {
   Leaf,
 } from "lucide-react";
 import Reveal from "../common/Reveal";
+import { succulentsImg } from "../../assets/images/gallery";
 
 const leftReasons = [
   { icon: ShieldCheck, title: "Healthy Plants" },
@@ -86,7 +87,7 @@ const WhyChooseUs = () => {
               {/* Solid ring */}
               <div className="absolute inset-0 rounded-full p-2 bg-gradient-to-br from-[#a8d878] to-[#477b3d] shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=800&q=85"
+                  src={succulentsImg}
                   alt="Young seedlings growing at Kamal Nursery"
                   loading="lazy"
                   className="w-full h-full rounded-full object-cover"
